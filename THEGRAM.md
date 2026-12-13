@@ -53,6 +53,7 @@ main=com.example.MyPlugin
 CMake 3.22.1 (как в `Dockerfile` upstream). NDK существует только для
 linux-x86_64, поэтому на ARM-устройствах сборка недоступна.
 
-GitHub Actions (`.github/workflows/build-thegram.yml`) собирает
-arm64-v8a APK (`:TMessagesProj_AppStandalone:assembleAfatStandalone`)
-и публикует его как artifact. Подмодули: `git submodule update --init --recursive`.
+GitHub Actions собирает arm64-v8a APK (`:TMessagesProj_AppStandalone:assembleAfatStandalone`)
+и публикует его как artifact. Готовый workflow: `ci/build-thegram.yml.example` —
+его нужно положить в `.github/workflows/build-thegram.yml` (через веб-интерфейс
+GitHub или токеном со scope `workflow`). Подмодули: `git submodule update --init --recursive`.
