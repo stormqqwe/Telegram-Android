@@ -340,6 +340,13 @@ public class ApplicationLoader extends Application {
 
         NativeLoader.initNativeLibs(ApplicationLoader.applicationContext);
 
+        // The Gram plugins.
+        try {
+            org.telegram.messenger.plugins.PluginManager.getInstance(UserConfig.selectedAccount).init(applicationContext);
+        } catch (Throwable e) {
+            FileLog.e(e);
+        }
+
         try {
             ConnectionsManager.native_setJava(false);
         } catch (UnsatisfiedLinkError error) {

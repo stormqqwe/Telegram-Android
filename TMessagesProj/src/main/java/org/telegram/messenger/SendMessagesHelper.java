@@ -4442,6 +4442,10 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         final SendMessageChatArguments sendMessageChatArguments = sendMessageParams.sendMessageChatArguments != null ?
                 sendMessageParams.sendMessageChatArguments : SendMessageChatArguments.EMPTY;
         String message = sendMessageParams.message;
+        // The Gram plugins: slash commands and outgoing text hooks.
+        if (message != null && sendMessageParams.retryMessageObject == null && sendMessageParams.scheduleDate == 0) {
+            message = org.telegram.messenger.plugins.PluginManager.getInstance(currentAccount).processOutgoing(sendMessageParams.peer, message);
+        }
         String caption = sendMessageParams.caption;
         TLRPC.MessageMedia location = sendMessageParams.location;
         TLRPC.TL_photo photo = sendMessageParams.photo;
